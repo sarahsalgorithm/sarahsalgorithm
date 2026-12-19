@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Sara Aijaz Mir — Master Professional Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e5f1ec;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: 0;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    p { margin: 0; }
+
+    .prose-col {
+      max-width: 68ch;
+    }
+
+    .display-title {
+      font-size: var(--display-size);
+      line-height: 1.05;
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      margin-bottom: var(--space-xs);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.42;
+      color: var(--secondary);
+      max-width: 62ch;
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      line-height: 1.2;
+    }
+
+    /* Briefing Dossier Section Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Editorial Top Nav */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+      color: var(--secondary);
+    }
+
+    .toc-link .toc-idx {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Header & Contact Strip */
+    .hero-header {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .credential-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .tag-amber {
+      display: inline-flex;
+      align-items: center;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .tag-slate {
+      display: inline-flex;
+      align-items: center;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .tag-positive {
+      display: inline-flex;
+      align-items: center;
+      background: var(--positive-soft);
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Aside / Contact Plate */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .contact-val {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      overflow-wrap: anywhere;
+    }
+
+    .copy-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .copy-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .copy-btn[data-copied="true"] {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    /* Key Figures Grid */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .figure-card .caption {
+      font-size: 0.875rem;
+      line-height: 1.4;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section spacing & rhythm */
+    .portfolio-section {
+      margin-top: var(--space-3xl);
+    }
+
+    .section-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-bottom: var(--space-xl);
+    }
+
+    /* Filter / Control Bar */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--outline);
+      background: var(--surface-container-high);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Cards & Grids */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .pillar-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .pillar-card.is-highlighted {
+      border-color: var(--secondary);
+      box-shadow: inset 4px 0 0 var(--secondary);
+    }
+
+    .pillar-card.is-dimmed {
+      opacity: 0.58;
+    }
+
+    .pillar-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .pillar-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .pillar-list {
+      margin: var(--space-xs) 0 0;
+      padding-left: 1.15rem;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .pillar-list strong {
+      color: var(--on-surface);
+    }
+
+    /* Experience Timeline Cards */
+    .exp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .exp-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .exp-card[hidden] {
+      display: none;
+    }
+
+    .exp-meta-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-right: var(--card-border);
+      padding-right: var(--space-md);
+    }
+
+    .exp-org {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--secondary);
+      line-height: 1.35;
+    }
+
+    .exp-period {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .exp-role-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+
+    .exp-bullets {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--on-surface-variant);
+      font-size: 0.96875rem;
+      line-height: 1.58;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Workshop Catalogue & Interactive Brief Builder */
+    .workshop-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .workshop-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .workshop-card[hidden] {
+      display: none;
+    }
+
+    .workshop-card.is-selected {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+
+    .workshop-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    .workshop-select-btn {
+      min-height: 44px;
+      width: 100%;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .workshop-select-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .workshop-card.is-selected .workshop-select-btn {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .brief-builder {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .form-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+
+    .form-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+
+    .brief-list {
+      margin: 0;
+      padding-left: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    .primary-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .primary-btn:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .secondary-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--outline);
+      background: var(--surface-container-high);
+    }
+
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.25rem;
+    }
+
+    /* Methodologies Grid */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .method-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .method-item h3 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .method-item p {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* R&D Pipeline Visual & Chart */
+    .rd-visual-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .svg-frame {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: var(--space-sm);
+    }
+
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .pipeline-step-btn {
+      min-height: 44px;
+      padding: var(--space-sm);
+      text-align: left;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .pipeline-step-btn:hover {
+      border-color: var(--outline);
+    }
+
+    .pipeline-step-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .pipeline-step-btn[aria-pressed="true"] .mono-label {
+      color: var(--primary-container);
+    }
+
+    .pipeline-detail {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    /* Scholarly Table */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    table.dossier-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+
+    table.dossier-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      color: var(--on-surface-variant);
+      line-height: 1.48;
+    }
+
+    table.dossier-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.dossier-table tbody tr:hover td {
+      background: var(--background);
+    }
+
+    table.dossier-table tbody tr[hidden] {
+      display: none;
+    }
+
+    .td-title {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .td-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Search Input */
+    .search-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-width: 220px;
+    }
+
+    /* Qualifications & Honors */
+    .degree-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .cgpa-badge {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.375rem;
+      color: var(--secondary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .honor-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .honor-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .honor-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      margin: var(--space-xs) 0;
+    }
+
+    .honor-card p {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .portfolio-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-xl);
+      border-top: var(--section-rule);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    .ref-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .exp-card {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+      .exp-meta-col {
+        border-right: none;
+        border-bottom: var(--card-border);
+        padding-right: 0;
+        padding-bottom: var(--space-sm);
+      }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .section-intro,
+      .workshop-workspace,
+      .rd-visual-grid,
+      .portfolio-footer {
+        grid-template-columns: 1fr;
+      }
+      .figures-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .card-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .pipeline-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      }
+      .figures-grid {
+        grid-template-columns: 1fr;
+      }
+      .pipeline-steps {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- HEADER / DOSSIER OPENER -->
+    <header class="hero-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Master Portfolio</span>
+          <span class="dossier-meta">Srinagar, Jammu &amp; Kashmir · Extension &amp; Communication</span>
+        </div>
+        <span class="dossier-meta">Updated Dec 2026</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="display-title">Sara Aijaz Mir</h1>
+          <p class="standfirst">
+            Event &amp; Activities Manager, Teacher &amp; Student Trainer/Facilitator, and Research &amp; Development (R&amp;D) Lead — translating empirical social-science research on AI, youth identity, and sustainable development into practical institutional programmes.
+          </p>
+
+          <div class="credential-strip">
+            <span class="tag-amber">Ph.D. Scholar · University of Kashmir</span>
+            <span class="tag-slate">UGC-NET Qualified (2024)</span>
+            <span class="tag-slate">JKSET Qualified (2024/2026)</span>
+            <span class="tag-positive">RP School, Alamdar Colony · Current</span>
+          </div>
+
+          <p class="prose-col" style="color: var(--on-surface-variant); margin-top: var(--space-md);">
+            An education, events, training, and research professional combining institutional programme management, theatre- and communication-based facilitation, and rigorous quantitative research. Over three years of on-ground event leadership, collegiate departmental stewardship, and 11 documented scholarly engagements across international conventions, national conferences, university seminars, and invited webinars.
+          </p>
+        </div>
+
+        <aside class="aside-box" aria-label="Direct Contact Dossier">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <span class="mono-label" style="color: var(--on-surface); font-weight: 600;">Direct Channels</span>
+            <span class="index-num">CONTACT</span>
+          </div>
+          <div class="contact-list">
+            <div class="contact-row">
+              <div class="contact-info">
+                <span class="mono-label">Email</span>
+                <span class="contact-val">mirsarah16@gmail.com</span>
+              </div>
+              <button type="button" class="copy-btn" onclick="copyContact(this, `mirsarah16@gmail.com`)" aria-label="Copy email address">Copy</button>
+            </div>
+            <div class="contact-row">
+              <div class="contact-info">
+                <span class="mono-label">Phone</span>
+                <span class="contact-val">+91 9796559374</span>
+              </div>
+              <button type="button" class="copy-btn" onclick="copyContact(this, `+91 9796559374`)" aria-label="Copy phone number">Copy</button>
+            </div>
+            <div class="contact-row">
+              <div class="contact-info">
+                <span class="mono-label">LinkedIn Profile</span>
+                <span class="contact-val">linkedin.com/in/sarah-mir-363528204</span>
+              </div>
+              <button type="button" class="copy-btn" onclick="copyContact(this, `linkedin.com/in/sarah-mir-363528204`)" aria-label="Copy LinkedIn handle">Copy</button>
+            </div>
+          </div>
+          <p id="copy-feedback" class="inline-status" role="status" aria-live="polite" style="margin-top: var(--space-sm);"></p>
+        </aside>
+      </div>
+
+      <!-- Headline Key Figures -->
+      <div class="figures-grid">
+        <div class="figure-card reveal-item">
+          <span class="mono-label">Event &amp; Hosting Tenure</span>
+          <span class="value">3+ Years</span>
+          <span class="caption">End-to-end stage management, NGO coordination, and webinar curation.</span>
+        </div>
+        <div class="figure-card reveal-item">
+          <span class="mono-label">Scholarly Engagements</span>
+          <span class="value">11</span>
+          <span class="caption">International, national, university forums, seminars, and invited webinars.</span>
+        </div>
+        <div class="figure-card reveal-item">
+          <span class="mono-label">M.Sc. / B.Sc. Distinction</span>
+          <span class="value">8.31 / 8.70</span>
+          <span class="caption">First Class with Distinction CGPAs (out of 10.00), University of Kashmir.</span>
+        </div>
+        <div class="figure-card reveal-item">
+          <span class="mono-label">Workshop Modules</span>
+          <span class="value">18 Themes</span>
+          <span class="caption">Delivered across youth, educator, and parent cohorts in English, Urdu, and Kashmiri.</span>
+        </div>
+      </div>
+
+      <!-- Section Jump Navigation -->
+      <nav class="toc-nav" aria-label="Portfolio Sections">
+        <a class="toc-link" href="#pillars"><span class="toc-idx">01</span> Value Pillars</a>
+        <a class="toc-link" href="#experience"><span class="toc-idx">02</span> Experience (9 Roles)</a>
+        <a class="toc-link" href="#workshops"><span class="toc-idx">03</span> Workshop Catalogue</a>
+        <a class="toc-link" href="#research"><span class="toc-idx">04</span> R&amp;D &amp; Scholarship</a>
+        <a class="toc-link" href="#credentials"><span class="toc-idx">05</span> Degrees, Honors &amp; Languages</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- SECTION 01: VALUE PILLARS & COMPETENCIES -->
+      <section id="pillars" class="portfolio-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">01 · Core Competencies</span>
+            <span class="dossier-meta">Four Integrated Value Pillars</span>
+          </div>
+          <span class="dossier-meta">Practice × Empirical Rigor</span>
+        </div>
+
+        <div class="section-intro">
+          <div>
+            <h2 class="section-title">Bridging stage leadership, pedagogic coaching, and quantitative social science</h2>
+          </div>
+          <p class="standfirst" style="font-size: 1.0625rem;">
+            Select an institutional lens below to inspect how her capabilities map to school leadership, academic research, or public-facing event hosting.
+          </p>
+        </div>
+
+        <div class="control-bar">
+          <div class="filter-group">
+            <span class="mono-label">Inspect Capability Lens</span>
+            <div class="filter-buttons" role="group" aria-label="Filter capabilities by context">
+              <button type="button" class="filter-btn" aria-pressed="true" onclick="setPillarLens('all', this)">All Four Pillars</button>
+              <button type="button" class="filter-btn" aria-pressed="false" onclick="setPillarLens('school', this)">School &amp; Institutional Leadership</button>
+              <button type="button" class="filter-btn" aria-pressed="false" onclick="setPillarLens('research', this)">Academic &amp; R&amp;D Rigor</button>
+              <button type="button" class="filter-btn" aria-pressed="false" onclick="setPillarLens('facilitation', this)">Training &amp; Stage Hosting</button>
+            </div>
+          </div>
+          <span id="pillar-lens-note" class="mono-label" style="color: var(--secondary);">Showing complete four-pillar capability matrix</span>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="pillar-card reveal-item" data-lenses="school facilitation">
+            <div class="pillar-header">
+              <h3 class="pillar-title">Events, Activities &amp; Institutional Coordination</h3>
+              <span class="index-num">01</span>
+            </div>
+            <ul class="pillar-list">
+              <li><strong>Programme Architecture:</strong> End-to-end event planning, scheduling, on-ground logistics, and multi-stakeholder volunteer coordination.</li>
+              <li><strong>Hosting &amp; Anchoring:</strong> Stage flow management, live virtual/in-person moderation, and audience engagement across seminars and public outreach.</li>
+              <li><strong>Academic Curation &amp; Liaison:</strong> Abstract peer-review, panel theme curation, departmental planning, faculty liaison, institutional visibility, and post-event analytical reporting.</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card reveal-item" data-lenses="school facilitation">
+            <div class="pillar-header">
+              <h3 class="pillar-title">Training, Teaching &amp; Student Enrichment</h3>
+              <span class="index-num">02</span>
+            </div>
+            <ul class="pillar-list">
+              <li><strong>Workshop Design:</strong> Customized teacher and student training programmes covering soft skills, life skills, and professional readiness.</li>
+              <li><strong>Communication &amp; Oratory:</strong> Public speaking, rhetorical articulation, debate, evidence-based argumentation, and TED-style presentation mentoring.</li>
+              <li><strong>Theatre &amp; Diagnostic Feedback:</strong> Theatre direction, creative facilitation, individualized diagnostic evaluations, co-curricular programming, and career orientation.</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card reveal-item" data-lenses="research school">
+            <div class="pillar-header">
+              <h3 class="pillar-title">Research, Development (R&amp;D) &amp; Quantitative Methods</h3>
+              <span class="index-num">03</span>
+            </div>
+            <ul class="pillar-list">
+              <li><strong>Scale Design &amp; Sampling:</strong> Primary field survey design, psychometric scale adaptation, Likert standardization, pilot testing, variable operationalization, composite index construction, and stratified school-based sampling.</li>
+              <li><strong>IBM SPSS Statistics (v26):</strong> Descriptive/inferential modeling, parametric &amp; non-parametric testing, bivariate/multivariate regression, ANOVA, independent t-tests, Cronbach’s alpha, item-total correlation, and database normalization.</li>
+              <li><strong>Scholarly &amp; Ethical Execution:</strong> Systematic literature reviews, APA (7th Ed.), and ethical fieldwork in Kashmir with youth consent and parental assent protocols.</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card reveal-item" data-lenses="research school facilitation">
+            <div class="pillar-header">
+              <h3 class="pillar-title">Digital &amp; Technical Stack</h3>
+              <span class="index-num">04</span>
+            </div>
+            <ul class="pillar-list">
+              <li><strong>Statistical &amp; Analytical Tools:</strong> IBM SPSS Statistics (v26) and Microsoft Excel statistical functions for cleaning, coding, and hypothesis testing.</li>
+              <li><strong>Documentation &amp; Publishing:</strong> Advanced Microsoft Word formatting, PowerPoint presentation design, Google Workspace, and WordPress.</li>
+              <li><strong>Virtual Conferencing &amp; Repositories:</strong> Zoom, Webex, and MS Teams virtual conference management alongside academic data repository administration.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 02: PROFESSIONAL EXPERIENCE -->
+      <section id="experience" class="portfolio-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">02 · Experience Record</span>
+            <span class="dossier-meta">9 Documented Appointments · 2021–Present</span>
+          </div>
+          <span class="dossier-meta">Schools · Colleges · NGOs · Policy</span>
+        </div>
+
+        <div class="section-intro">
+          <div>
+            <h2 class="section-title">Institutional leadership across school R&amp;D, collegiate academics, and social development</h2>
+          </div>
+          <p class="standfirst" style="font-size: 1.0625rem;">
+            Filter roles by domain to examine responsibilities across school administration, higher education, empirical research, and community outreach.
+          </p>
+        </div>
+
+        <div class="control-bar">
+          <div class="filter-group">
+            <span class="mono-label">Filter Appointment Domain</span>
+            <div class="filter-buttons" role="group" aria-label="Filter experience by domain">
+              <button type="button" class="filter-btn" aria-pressed="true" onclick="filterExperience('all', this)">All Roles (9)</button>
+              <button type="button" class="filter-btn" aria-pressed="false" onclick="filterExperience('education', this)">Education &amp; Training (5)</button>
+              <button type="button" class="filter-btn" aria-pressed="false" onclick="filterExperience('research', this)">Research &amp; Policy (3)</button>
+              <button type="button" class="filter-btn" aria-pressed="false" onclick="filterExperience('events', this)">Events, NGO &amp; PR (4)</button>
+            </div>
+          </div>
+          <span id="exp-count-label" class="mono-label" style="color: var(--secondary);">Showing 9 of 9 appointments</span>
+        </div>
+
+        <div class="exp-stack card-wrapper" id="experience-list">
+          <article class="exp-card reveal-item" data-domains="education research events">
+            <div class="exp-meta-col">
+              <span class="tag-positive">Current Role</span>
+              <span class="exp-org">RP School, Alamdar Colony</span>
+              <span class="exp-period">Current</span>
+            </div>
+            <div>
+              <h3 class="exp-role-title">Event &amp; Activities Manager | Teacher &amp; Student Trainer/Facilitator | Research &amp; Development (R&amp;D)</h3>
+              <ul class="exp-bullets">
+                <li>Oversees institutional events and co-curricular activity management across school calendars and multi-stakeholder gatherings.</li>
+                <li>Designs and facilitates structured teacher and student training programmes focusing on communication, pedagogy, and life skills.</li>
+                <li>Drives school-level Research &amp; Development (R&amp;D) initiatives grounded in contemporary educational and psychosocial evidence.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card reveal-item" data-domains="research">
+            <div class="exp-meta-col">
+              <span class="tag-amber">Policy Research</span>
+              <span class="exp-org">International Institute of SDGs and Public Policy Research (IISPPR), Aligarh</span>
+              <span class="exp-period">Oct 29, 2026 – Nov 27, 2026</span>
+            </div>
+            <div>
+              <h3 class="exp-role-title">Research Intern (Part-Time)</h3>
+              <ul class="exp-bullets">
+                <li>Completed part-time research internship contributing directly to Sustainable Development Goals (SDGs) and public policy research projects.</li>
+                <li>Awarded a Certificate of Appreciation (Issued Nov 27, 2026; Regd. No. IISPPR-B4HANA) with a performance rating of Very Good.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card reveal-item" data-domains="education events">
+            <div class="exp-meta-col">
+              <span class="tag-slate">Collegiate Leadership</span>
+              <span class="exp-org">Government Degree College, Kupwara</span>
+              <span class="exp-period">2023 – Present</span>
+            </div>
+            <div>
+              <h3 class="exp-role-title">Lecturer &amp; Head of Department (Home Science) | Soft Skills Trainer | Theatre Trainer &amp; Director</h3>
+              <ul class="exp-bullets">
+                <li>Leads departmental coordination, academic planning, student engagement, and co-curricular initiatives in collaboration with faculty and college administration.</li>
+                <li>Designs and delivers soft-skills sessions focused on communication, confidence, interpersonal effectiveness, and professional readiness.</li>
+                <li>Directs theatre-based learning, performance preparation, and creative activities to cultivate student expression, teamwork, and stage presence.</li>
+                <li>Coordinates institutional seminars, events, and outreach activities while mentoring students on academic participation and career orientation.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card reveal-item" data-domains="research education">
+            <div class="exp-meta-col">
+              <span class="tag-amber">Doctoral Research</span>
+              <span class="exp-org">Dept. of Extension &amp; Communication, Institute of Home Science, University of Kashmir</span>
+              <span class="exp-period">Ongoing (Expected 2025/2026)</span>
+            </div>
+            <div>
+              <h3 class="exp-role-title">Principal Doctoral Researcher</h3>
+              <ul class="exp-bullets">
+                <li><strong>Dissertation:</strong> <em>“Adoption and Impact of Intelligent Digital Technologies and Artificial Intelligence on Adolescent Identity Formation.”</em></li>
+                <li>Investigates how algorithmic curation, generative AI agents, social media environments, and smartphone ecosystems shape cognitive, social, and emotional dimensions of identity, self-esteem, and peer dynamics among school-going adolescents in Kashmir.</li>
+                <li>Executes the end-to-end R&amp;D workflow: psychometric scale development, school-based field data collection under strict institutional ethics and anonymization standards, and multivariate statistical modeling in IBM SPSS (v26).</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card reveal-item" data-domains="events">
+            <div class="exp-meta-col">
+              <span class="tag-slate">NGO Programmes</span>
+              <span class="exp-org">STF NGO (formerly White Globe)</span>
+              <span class="exp-period">3+ Years</span>
+            </div>
+            <div>
+              <h3 class="exp-role-title">Project Coordinator | Event Manager | Host | Community Engagement Facilitator</h3>
+              <ul class="exp-bullets">
+                <li>Managed end-to-end planning, schedules, on-ground logistics, teams, volunteers, and stakeholder coordination across NGO-led educational, awareness, health, and social-development programmes and youth initiatives.</li>
+                <li>Hosted and anchored seminars, conferences, and public outreach events, overseeing stage flow, audience engagement, public-facing communication, and post-event documentation and reporting.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card reveal-item" data-domains="events">
+            <div class="exp-meta-col">
+              <span class="tag-slate">Institutional PR</span>
+              <span class="exp-org">Avant Garde Business School</span>
+              <span class="exp-period">2022</span>
+            </div>
+            <div>
+              <h3 class="exp-role-title">Public Relations Officer</h3>
+              <ul class="exp-bullets">
+                <li>Directed internal and external communications, institutional visibility, and networking initiatives; liaised between academic faculty, administrative directors, and external partners to coordinate cross-institutional programmes and collaborative seminars.</li>
+                <li>Authored formal institutional documentation, comprehensive administrative reports, press briefs, institutional compliance records, and stakeholder correspondence.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card reveal-item" data-domains="education">
+            <div class="exp-meta-col">
+              <span class="tag-slate">EdTech Mentoring</span>
+              <span class="exp-org">PlanetSpark (EdTech &amp; Communication Learning Platform)</span>
+              <span class="exp-period">2022</span>
+            </div>
+            <div>
+              <h3 class="exp-role-title">Public Speaking &amp; Communication Trainer</h3>
+              <ul class="exp-bullets">
+                <li>Delivered structured pedagogic mentoring to students and youth in public speaking, articulation, stage presence, evidence-based oral argumentation, debate, and TED-style presentations.</li>
+                <li>Formulated individualized diagnostic feedback mechanisms to sharpen critical thinking, logical coherence, and presentation confidence.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card reveal-item" data-domains="events">
+            <div class="exp-meta-col">
+              <span class="tag-slate">Academic Webinars</span>
+              <span class="exp-org">SEMS Welfare Education (NGO)</span>
+              <span class="exp-period">2021</span>
+            </div>
+            <div>
+              <h3 class="exp-role-title">Online Event Manager — Academic Webinars</h3>
+              <ul class="exp-bullets">
+                <li>Planned and executed national-level academic webinars and educational outreach programmes; peer-reviewed speaker abstracts and curated scholarly panel themes.</li>
+                <li>Managed keynote speaker and panelist coordination, invitations, registrations, participant communication, live virtual moderation, attendance records, feedback summaries, and post-session analytical documentation across civil society, grassroots educators, and academic experts.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card reveal-item" data-domains="education">
+            <div class="exp-meta-col">
+              <span class="tag-slate">Youth Coaching</span>
+              <span class="exp-org">Adore India</span>
+              <span class="exp-period">2021</span>
+            </div>
+            <div>
+              <h3 class="exp-role-title">Life Skills Coach</h3>
+              <ul class="exp-bullets">
+                <li>Facilitated youth workshops covering interpersonal skills, communication, personality development, confidence building, and professional readiness.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 03: THEMATIC WORKSHOP CATALOGUE & BRIEF BUILDER -->
+      <section id="workshops" class="portfolio-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">03 · Training &amp; Facilitation</span>
+            <span class="dossier-meta">18 Thematic Modules · 3 Stakeholder Tracks</span>
+          </div>
+          <span class="dossier-meta">English · Urdu · Kashmiri</span>
+        </div>
+
+        <div class="section-intro">
+          <div>
+            <h2 class="section-title">Customizable workshops bridging AI literacy, cyber safety, sustainable development, and rhetorical confidence</h2>
+          </div>
+          <p class="standfirst" style="font-size: 1.0625rem;">
+            Filter the catalogue by audience track, select modules of interest, choose a delivery format, and copy a ready-to-send programme brief.
+          </p>
+        </div>
+
+        <div class="control-bar">
+          <div class="filter-group">
+            <span class="mono-label">Filter Audience Track</span>
+            <div class="filter-buttons" role="group" aria-label="Filter workshop themes by audience">
+              <button type="button" class="filter-btn" aria-pressed="true" onclick="filterWorkshops('all', this)">All Tracks (18)</button>
+              <button type="button" class="filter-btn" aria-pressed="false" onclick="filterWorkshops('students', this)">Students &amp; Youth (6)</button>
+              <button type="button" class="filter-btn" aria-pressed="false" onclick="filterWorkshops('educators', this)">Educators &amp; Researchers (6)</button>
+              <button type="button" class="filter-btn" aria-pressed="false" onclick="filterWorkshops('parents', this)">Parents &amp; Communities (6)</button>
+            </div>
+          </div>
+          <span id="workshop-count-label" class="mono-label" style="color: var(--secondary);">Showing 18 modules</span>
+        </div>
+
+        <div class="workshop-workspace">
+          <div class="workshop-grid" id="workshop-grid"></div>
+
+          <aside class="brief-builder" aria-label="Custom Workshop Brief Builder">
+            <div>
+              <span class="mono-label" style="color: var(--secondary); font-weight: 600;">Session Inquiry Builder</span>
+              <h3 style="font-size: 1.25rem; margin-top: var(--space-xs);">Configure a Programme Brief</h3>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="delivery-format">Delivery Format</label>
+              <select id="delivery-format" class="form-select" onchange="updateBriefPreview()">
+                <option value="Evidence-Based Keynote Briefing">Evidence-Based Keynote Briefing</option>
+                <option value="Interactive Student / Youth Workshop">Interactive Student / Youth Workshop</option>
+                <option value="Faculty Development Programme (FDP)">Faculty Development Programme (FDP)</option>
+                <option value="Moderated Panel Dialogue / Webinar">Moderated Panel Dialogue / Webinar</option>
+                <option value="Theatre-Based Learning &amp; Oratory Lab">Theatre-Based Learning &amp; Oratory Lab</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="session-language">Primary Facilitation Language</label>
+              <select id="session-language" class="form-select" onchange="updateBriefPreview()">
+                <option value="English">English (Academic / Institutional)</option>
+                <option value="English &amp; Urdu">English &amp; Urdu (Bilingual)</option>
+                <option value="Kashmiri &amp; Urdu">Kashmiri &amp; Urdu (Community Extension)</option>
+                <option value="Trilingual (English, Urdu, Kashmiri)">Trilingual (English, Urdu, Kashmiri)</option>
+              </select>
+            </div>
+
+            <div>
+              <span class="mono-label">Selected Modules (<span id="selected-module-count">0</span>)</span>
+              <ul id="selected-module-list" class="brief-list" style="margin-top: var(--space-xs);">
+                <li style="color: var(--on-surface-variant); list-style: none; margin-left: -1.1rem;">Select any workshop card on the left to add modules to your brief.</li>
+              </ul>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+              <button type="button" class="primary-btn" onclick="copyWorkshopBrief()">Copy Programme Brief</button>
+              <button type="button" class="secondary-btn" onclick="clearWorkshopSelection()">Clear Selection</button>
+              <span id="brief-status" class="inline-status" role="status" aria-live="polite"></span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Six Facilitation Methodologies -->
+        <div style="margin-top: var(--space-2xl);">
+          <span class="mono-label" style="color: var(--secondary); font-weight: 600;">Pedagogic Delivery Framework</span>
+          <h3 style="font-size: var(--subhead-size); margin-top: var(--space-xs);">Six Facilitation &amp; Delivery Methodologies</h3>
+          <div class="method-grid">
+            <div class="method-item reveal-item">
+              <h3>Evidence-Based Keynotes &amp; Research Briefings</h3>
+              <p>Grounding institutional and community talks in empirical findings, field survey insights, and contemporary social science frameworks.</p>
+            </div>
+            <div class="method-item reveal-item">
+              <h3>Interactive Webinars &amp; Panel Dialogues</h3>
+              <p>Moderated multi-stakeholder discussions, structured Q&amp;A, and preventive awareness sessions for virtual and in-person audiences.</p>
+            </div>
+            <div class="method-item reveal-item">
+              <h3>Structured Mentoring &amp; Theatre-Based Learning</h3>
+              <p>Guided exercises in rhetorical clarity, logical coherence, oral argumentation, and creative expression tailored to student and teacher cohorts.</p>
+            </div>
+            <div class="method-item reveal-item">
+              <h3>Individualized Diagnostic Feedback</h3>
+              <p>Actionable, constructive evaluation mechanisms that systematically build participant confidence and critical thinking.</p>
+            </div>
+            <div class="method-item reveal-item">
+              <h3>Culturally Contextualized Case Discussions</h3>
+              <p>Examining real-world digital, familial, and community scenarios calibrated to local socio-cultural realities.</p>
+            </div>
+            <div class="method-item reveal-item">
+              <h3>Multilingual Community &amp; Youth Extension</h3>
+              <p>Accessible facilitation in English, Urdu, and Kashmiri for schools, colleges, NGOs, and grassroots groups.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: RESEARCH, R&D WORKFLOW & SCHOLARLY ENGAGEMENTS -->
+      <section id="research" class="portfolio-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">04 · Research &amp; Development</span>
+            <span class="dossier-meta">Doctoral Investigation · IBM SPSS v26 · 11 Engagements</span>
+          </div>
+          <span class="dossier-meta">AI, Adolescent Identity &amp; SDGs</span>
+        </div>
+
+        <div class="section-intro">
+          <div>
+            <h2 class="section-title">How algorithmic environments shape adolescent identity — studied under strict Kashmir fieldwork ethics</h2>
+          </div>
+          <p class="standfirst" style="font-size: 1.0625rem;">
+            Her R&amp;D practice bridges cutting-edge questions in human-computer interaction with grounded human development, psychometric validation, and community extension frameworks.
+          </p>
+        </div>
+
+        <!-- Visual Anchor: Interactive Empirical R&D Workflow + Scholarly Engagement Breakdown -->
+        <div class="rd-visual-grid">
+          <div class="figure-card reveal-item">
+            <span class="mono-label" style="color: var(--secondary); font-weight: 600;">Doctoral &amp; Field R&amp;D Architecture</span>
+            <h3 style="font-size: 1.25rem; margin-top: var(--space-xs);">Interactive Five-Stage Empirical Workflow</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              Select any stage below to inspect the exact methodological and ethical protocols executed in her doctoral and school-based research.
+            </p>
+
+            <!-- Clean Geometric SVG Pipeline Schematic -->
+            <div class="svg-frame">
+              <svg viewBox="0 0 680 92" width="100%" height="92" role="img" aria-label="Five-stage empirical research workflow schematic">
+                <line x1="58" y1="36" x2="622" y2="36" stroke="var(--data-context)" stroke-width="2" />
+                <g id="svg-stage-1">
+                  <circle cx="58" cy="36" r="18" fill="var(--data-1)" />
+                  <text x="58" y="41" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">01</text>
+                  <text x="58" y="74" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Scale Design</text>
+                </g>
+                <g id="svg-stage-2">
+                  <circle cx="199" cy="36" r="18" fill="var(--surface-container-high)" stroke="var(--data-1)" stroke-width="2" />
+                  <text x="199" y="41" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">02</text>
+                  <text x="199" y="74" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Pilot &amp; Index</text>
+                </g>
+                <g id="svg-stage-3">
+                  <circle cx="340" cy="36" r="18" fill="var(--surface-container-high)" stroke="var(--data-1)" stroke-width="2" />
+                  <text x="340" y="41" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">03</text>
+                  <text x="340" y="74" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Ethics &amp; Field</text>
+                </g>
+                <g id="svg-stage-4">
+                  <circle cx="481" cy="36" r="18" fill="var(--surface-container-high)" stroke="var(--data-1)" stroke-width="2" />
+                  <text x="481" y="41" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">04</text>
+                  <text x="481" y="74" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">SPSS Modeling</text>
+                </g>
+                <g id="svg-stage-5">
+                  <circle cx="622" cy="36" r="18" fill="var(--surface-container-high)" stroke="var(--data-1)" stroke-width="2" />
+                  <text x="622" y="41" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">05</text>
+                  <text x="622" y="74" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Translation</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="pipeline-steps" role="group" aria-label="Research workflow stages">
+              <button type="button" class="pipeline-step-btn" aria-pressed="true" onclick="selectPipelineStage(0, this)">
+                <span class="mono-label">Stage 01</span>
+                <strong style="font-size: 0.875rem;">Psychometric Design</strong>
+              </button>
+              <button type="button" class="pipeline-step-btn" aria-pressed="false" onclick="selectPipelineStage(1, this)">
+                <span class="mono-label">Stage 02</span>
+                <strong style="font-size: 0.875rem;">Pilot &amp; Validation</strong>
+              </button>
+              <button type="button" class="pipeline-step-btn" aria-pressed="false" onclick="selectPipelineStage(2, this)">
+                <span class="mono-label">Stage 03</span>
+                <strong style="font-size: 0.875rem;">Kashmir Fieldwork</strong>
+              </button>
+              <button type="button" class="pipeline-step-btn" aria-pressed="false" onclick="selectPipelineStage(3, this)">
+                <span class="mono-label">Stage 04</span>
+                <strong style="font-size: 0.875rem;">IBM SPSS (v26)</strong>
+              </button>
+              <button type="button" class="pipeline-step-btn" aria-pressed="false" onclick="selectPipelineStage(4, this)">
+                <span class="mono-label">Stage 05</span>
+                <strong style="font-size: 0.875rem;">Policy &amp; Practice</strong>
+              </button>
+            </div>
+
+            <div id="pipeline-detail-box" class="pipeline-detail" aria-live="polite"></div>
+          </div>
+
+          <!-- Scholarly Portfolio Breakdown Visual -->
+          <div class="figure-card reveal-item">
+            <span class="mono-label" style="color: var(--secondary); font-weight: 600;">Output &amp; Engagement Profile</span>
+            <h3 style="font-size: 1.25rem; margin-top: var(--space-xs);">Scholarly Footprint</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              Distribution of documented scholarly engagements and publication pipeline (2022–Present).
+            </p>
+
+            <div style="margin-top: var(--space-md);">
+              <svg viewBox="0 0 380 200" width="100%" height="200" role="img" aria-label="Horizontal bar chart showing scholarly engagements by category">
+                <!-- Invited Webinars: 4 -->
+                <text x="0" y="24" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Invited Webinars (Speaker / Panelist)</text>
+                <rect x="0" y="32" width="280" height="16" rx="2" fill="var(--data-1)" />
+                <text x="290" y="44" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">4</text>
+
+                <!-- Departmental Seminars: 2 -->
+                <text x="0" y="70" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Departmental Seminars (Presenter)</text>
+                <rect x="0" y="78" width="140" height="16" rx="2" fill="var(--data-2)" />
+                <text x="150" y="90" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">2</text>
+
+                <!-- Conferences (UN Women + National): 2 -->
+                <text x="0" y="116" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">International &amp; National Conferences</text>
+                <rect x="0" y="124" width="140" height="16" rx="2" fill="var(--data-3)" />
+                <text x="150" y="136" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">2</text>
+
+                <!-- SDG & University Forums: 2 ongoing multi-forum entries (totaling 11 engagements overall) -->
+                <text x="0" y="162" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Ongoing SDG &amp; University Research Forums</text>
+                <rect x="0" y="170" width="210" height="16" rx="2" fill="var(--data-4)" />
+                <text x="220" y="182" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">Multi-Forum (11 Total Record)</text>
+              </svg>
+            </div>
+
+            <div style="border-top: var(--card-border); padding-top: var(--space-sm); margin-top: var(--space-sm);">
+              <span class="mono-label">Primary Research Domains</span>
+              <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                Digital youth &amp; adolescent psychosocial development · Sociology of AI &amp; HCI · Extension &amp; Development Communication (C4D) · Localization of SDGs · Cyber safety &amp; family systems interventions.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Publications & Working Manuscripts -->
+        <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-md);">Publications &amp; Working Manuscripts</h3>
+        <div class="card-grid-3" style="margin-bottom: var(--space-2xl);">
+          <article class="pillar-card reveal-item">
+            <div class="pillar-header">
+              <span class="tag-positive">Published Book Chapter</span>
+              <span class="mono-label">APA Record</span>
+            </div>
+            <h4 class="pillar-title"><em>Food for Heal</em> — Contributed Chapter</h4>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              <strong>Mir, S. A.</strong> Interdisciplinary scholarly work addressing holistic health, nutrition, and behavioral wellness frameworks.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal-item">
+            <div class="pillar-header">
+              <span class="tag-amber">Manuscript in Preparation</span>
+              <span class="mono-label">Drafting</span>
+            </div>
+            <h4 class="pillar-title">Intelligent Digital Technologies and Identity Construction</h4>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              <strong>Mir, S. A.</strong> <em>“An Empirical Investigation of Adolescents in North India.”</em> Target Journals: <em>International Journal of Child-Computer Interaction / Computers in Human Behavior.</em>
+            </p>
+          </article>
+
+          <article class="pillar-card reveal-item">
+            <div class="pillar-header">
+              <span class="tag-slate">Working Paper</span>
+              <span class="mono-label">In Progress</span>
+            </div>
+            <h4 class="pillar-title">Operationalizing SDGs through Community Extension</h4>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              <strong>Mir, S. A.</strong> <em>“Methodological Frameworks and Localized Indicators.”</em> Target Journal: <em>Development in Practice.</em>
+            </p>
+          </article>
+        </div>
+
+        <!-- Conferences, Seminars & Invited Webinars Table -->
+        <div class="control-bar">
+          <div class="filter-group">
+            <span class="mono-label">Filter Scholarly Forum</span>
+            <div class="filter-buttons" role="group" aria-label="Filter scholarly engagements">
+              <button type="button" class="filter-btn" aria-pressed="true" onclick="filterEngagements('all', this)">All Listed (10)</button>
+              <button type="button" class="filter-btn" aria-pressed="false" onclick="filterEngagements('webinar', this)">Invited Webinars (4)</button>
+              <button type="button" class="filter-btn" aria-pressed="false" onclick="filterEngagements('seminar', this)">Seminars &amp; Forums (4)</button>
+              <button type="button" class="filter-btn" aria-pressed="false" onclick="filterEngagements('conference', this)">Conferences (2)</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="engagement-search">Search Title or Venue</label>
+            <input type="search" id="engagement-search" class="search-input" placeholder="e.g. UN Women, RGSA, Cyber..." oninput="searchEngagements(this.value)">
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="dossier-table" aria-label="Documented Conferences, Seminars, and Invited Webinars">
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Event / Presentation Title</th>
+                <th scope="col">Role</th>
+                <th scope="col">Host / Venue</th>
+                <th scope="col">Period</th>
+              </tr>
+            </thead>
+            <tbody id="engagements-tbody">
+              <tr data-forum="conference">
+                <td><span class="tag-amber">International Conference</span></td>
+                <td class="td-title">UN Women Conference (academic &amp; youth-development perspectives)</td>
+                <td>Delegate</td>
+                <td>Chandigarh, India</td>
+                <td class="td-num">2022–2024</td>
+              </tr>
+              <tr data-forum="conference">
+                <td><span class="tag-slate">National Conference</span></td>
+                <td class="td-title">National Conference on Sustainable Development</td>
+                <td>Presenter / Participant</td>
+                <td>Multiple Academic Forums</td>
+                <td class="td-num">2022–2024</td>
+              </tr>
+              <tr data-forum="seminar">
+                <td><span class="tag-positive">SDG Initiatives</span></td>
+                <td class="td-title">SDG-Focused Academic Forums &amp; Sustainability Initiatives</td>
+                <td>Participant / Presenter</td>
+                <td>Multiple Institutions (incl. University of Kashmir)</td>
+                <td class="td-num">2022–Present</td>
+              </tr>
+              <tr data-forum="seminar">
+                <td><span class="tag-slate">University Forum</span></td>
+                <td class="td-title">Academic Research Forums</td>
+                <td>Participant</td>
+                <td>University of Kashmir</td>
+                <td class="td-num">2022–Present</td>
+              </tr>
+              <tr data-forum="seminar">
+                <td><span class="tag-slate">Departmental Seminar</span></td>
+                <td class="td-title"><em>Localization of Sustainable Development Goals (SDGs): A Roadmap</em></td>
+                <td>Presenter</td>
+                <td>Institute of Home Science, University of Kashmir</td>
+                <td class="td-num">2022–2024</td>
+              </tr>
+              <tr data-forum="seminar">
+                <td><span class="tag-slate">Departmental Seminar</span></td>
+                <td class="td-title"><em>Rural Development in India with Special Reference to RGSA (Rashtriya Gram Swaraj Abhiyan)</em></td>
+                <td>Presenter</td>
+                <td>Department of Social Work, University of Kashmir</td>
+                <td class="td-num">2022–2023</td>
+              </tr>
+              <tr data-forum="webinar">
+                <td><span class="tag-amber">Invited Webinar</span></td>
+                <td class="td-title"><em>Cyber Crime Awareness: Communication &amp; Preventive Perspectives</em></td>
+                <td>Speaker / Panelist</td>
+                <td>Academic / Institutional Forum</td>
+                <td class="td-num">2023–2024</td>
+              </tr>
+              <tr data-forum="webinar">
+                <td><span class="tag-amber">Invited Webinar</span></td>
+                <td class="td-title"><em>Youth Leadership &amp; Community Agency</em></td>
+                <td>Speaker / Facilitator</td>
+                <td>Academic / NGO Platform</td>
+                <td class="td-num">2023–2024</td>
+              </tr>
+              <tr data-forum="webinar">
+                <td><span class="tag-amber">Invited Webinar</span></td>
+                <td class="td-title"><em>Sustainability Communication in Contemporary Development</em></td>
+                <td>Speaker / Panelist</td>
+                <td>Institutional Development Forum</td>
+                <td class="td-num">2023–2024</td>
+              </tr>
+              <tr data-forum="webinar">
+                <td><span class="tag-amber">Invited Webinar</span></td>
+                <td class="td-title"><em>Digital Identity Formation and Intelligent Technologies</em></td>
+                <td>Speaker / Panelist</td>
+                <td>Academic Research Forum</td>
+                <td class="td-num">2023–2024</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="table-empty-msg" class="mono-label" style="display: none; padding: var(--space-md); color: var(--on-surface-variant);">
+          No scholarly engagements match the active filter and search query. Clear the search box or select “All Listed”.
+        </p>
+        <p class="mono-label" style="margin-top: var(--space-sm);">
+          Source record notes 11 documented engagements across international, national, university, and webinar forums (with ongoing multi-institutional SDG and university research series consolidated in the archive).
+        </p>
+      </section>
+
+      <!-- SECTION 05: EDUCATION, ACCREDITATIONS, HONORS & LANGUAGES -->
+      <section id="credentials" class="portfolio-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">05 · Credentials &amp; Languages</span>
+            <span class="dossier-meta">Academic Qualifications · National Eligibility · Fluency</span>
+          </div>
+          <span class="dossier-meta">Verified Record</span>
+        </div>
+
+        <h2 class="section-title" style="margin-bottom: var(--space-lg);">Academic lineage, national eligibility, and multilingual field readiness</h2>
+
+        <!-- Degrees -->
+        <div class="card-grid-3" style="margin-bottom: var(--space-2xl);">
+          <article class="degree-card reveal-item">
+            <span class="tag-amber">Doctoral Degree</span>
+            <h3 style="font-size: 1.25rem;">Ph.D. in Extension &amp; Communication</h3>
+            <span class="cgpa-badge">Expected 2025/2026</span>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Department of Extension &amp; Communication, Institute of Home Science, University of Kashmir (Ongoing).
+            </p>
+          </article>
+
+          <article class="degree-card reveal-item">
+            <span class="tag-positive">First Class with Distinction</span>
+            <h3 style="font-size: 1.25rem;">M.Sc. in Extension &amp; Communication</h3>
+            <span class="cgpa-badge">CGPA 8.31 / 10.00</span>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              University of Kashmir. <strong>Core Coursework:</strong> Communication Theories, Development Communication, Advanced Research Methodology &amp; Statistics, Programme Planning &amp; Evaluation, Media Production, Community Development &amp; Rural Extension.
+            </p>
+          </article>
+
+          <article class="degree-card reveal-item">
+            <span class="tag-positive">First Class with Distinction</span>
+            <h3 style="font-size: 1.25rem;">B.Sc. in Home Science</h3>
+            <span class="cgpa-badge">CGPA 8.70 / 10.00</span>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Government College for Women, Srinagar / University of Kashmir. <strong>Core Coursework:</strong> Human Development &amp; Family Relations, Community Extension &amp; Outreach, Socio-Economic Development, Nutrition &amp; Applied Sciences, Scientific Research Foundations.
+            </p>
+          </article>
+        </div>
+
+        <!-- National Accreditations & Awards -->
+        <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-md);">National Accreditations, Awards &amp; Certifications</h3>
+        <div class="honor-list" style="margin-bottom: var(--space-2xl);">
+          <article class="honor-card reveal-item">
+            <span class="mono-label">2023–2024 Award</span>
+            <h3>Women in Academia Award</h3>
+            <p>Conferred at the <em>Women of Impact Platform (Season 3 Award Ceremony)</em> for research dedication, scholarly engagement, and impactful academic contributions in social development and adolescent studies.</p>
+          </article>
+
+          <article class="honor-card reveal-item">
+            <span class="mono-label">National Qualification · 2024</span>
+            <h3>UGC-NET Qualified</h3>
+            <p>University Grants Commission, Government of India — Qualified for Assistant Professorship across Indian higher education institutions.</p>
+          </article>
+
+          <article class="honor-card reveal-item">
+            <span class="mono-label">State Qualification · 2024/2026</span>
+            <h3>JKSET Qualified</h3>
+            <p>Jammu &amp; Kashmir State Eligibility Test — Certifying scholarly eligibility for university and collegiate Assistant Professor appointments.</p>
+          </article>
+
+          <article class="honor-card reveal-item">
+            <span class="mono-label">Facilitation Credential</span>
+            <h3>Certificate of Excellence — Life Skills Coaching</h3>
+            <p>Recognized for youth facilitation, communication mentoring, and confidence-building workshops.</p>
+          </article>
+
+          <article class="honor-card reveal-item">
+            <span class="mono-label">Nov 27, 2026 · Regd. IISPPR-B4HANA</span>
+            <h3>Certificate of Appreciation — Research Intern</h3>
+            <p>International Institute of SDGs and Public Policy Research (IISPPR), Aligarh; awarded with a performance rating of <strong>Very Good</strong>.</p>
+          </article>
+        </div>
+
+        <!-- Languages Table -->
+        <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-md);">Language Proficiencies</h3>
+        <div class="table-wrap">
+          <table class="dossier-table" aria-label="Language Proficiencies">
+            <thead>
+              <tr>
+                <th scope="col">Language</th>
+                <th scope="col">Proficiency Level</th>
+                <th scope="col">Scholarly &amp; Functional Context</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-title">English</td>
+                <td><span class="tag-slate">Professional Academic Proficiency</span></td>
+                <td>Primary medium for research publications, conference presentations, teaching, and data analysis.</td>
+              </tr>
+              <tr>
+                <td class="td-title">Urdu</td>
+                <td><span class="tag-positive">Native / Bilingual Proficiency</span></td>
+                <td>Full fluency in academic, written, and spoken communication; field research facilitation.</td>
+              </tr>
+              <tr>
+                <td class="td-title">Kashmiri</td>
+                <td><span class="tag-positive">Native / Mother Tongue</span></td>
+                <td>Fluent conversational proficiency; essential for local community engagement and primary fieldwork.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER / REFERENCES -->
+    <footer class="portfolio-footer">
+      <div>
+        <span class="mono-label" style="color: var(--secondary); font-weight: 600;">Academic References</span>
+        <h2 style="font-size: var(--subhead-size); margin: var(--space-xs) 0 var(--space-md);">Confidential Letters &amp; Academic Evaluations</h2>
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="ref-card">
+            <strong style="display: block; color: var(--on-surface);">Doctoral Research Supervisor</strong>
+            <span style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Department of Extension &amp; Communication / Institute of Home Science, University of Kashmir, Hazratbal, Srinagar, J&amp;K, India.
+            </span>
+          </div>
+          <div class="ref-card">
+            <strong style="display: block; color: var(--on-surface);">Head of Department / Senior Academic Referee</strong>
+            <span style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Institute of Home Science / Faculty of Applied Sciences, University of Kashmir, Hazratbal, Srinagar, J&amp;K, India.
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <span class="mono-label" style="color: var(--on-surface); font-weight: 600;">Portfolio Summary &amp; Source Attribution</span>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+          All biographical records, appointments, workshop modules, scholarly engagements, and academic credentials in this portfolio are drawn from <em>Sara Aijaz Mir — Master Portfolio</em>. Confidential academic reference contact details are available upon direct request via <strong>mirsarah16@gmail.com</strong> or <strong>+91 9796559374</strong>.
+        </p>
+        <p class="mono-label" style="margin-top: var(--space-md);">
+          Srinagar, Jammu &amp; Kashmir, India · RP School, Alamdar Colony
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Workshop Catalogue Data (using backtick literals for safe escaping)
+    const WORKSHOPS = [
+      { id: `w1`, track: `students`, trackLabel: `Students & Youth`, title: `Digital Identity Formation in the Age of AI & Social Media` },
+      { id: `w2`, track: `students`, trackLabel: `Students & Youth`, title: `Cyber Crime Awareness & Preventive Digital Safety` },
+      { id: `w3`, track: `students`, trackLabel: `Students & Youth`, title: `Public Speaking, Rhetorical Clarity & Presentation Confidence` },
+      { id: `w4`, track: `students`, trackLabel: `Students & Youth`, title: `Youth Leadership & Civic Agency in Contemporary Society` },
+      { id: `w5`, track: `students`, trackLabel: `Students & Youth`, title: `Critical Thinking & Evidence-Based Oral Argumentation` },
+      { id: `w6`, track: `students`, trackLabel: `Students & Youth`, title: `Value Education & Responsible Digital Citizenship` },
+      { id: `w7`, track: `educators`, trackLabel: `Educators & Researchers`, title: `AI, Algorithmic Platforms & Adolescent Psychosocial Development` },
+      { id: `w8`, track: `educators`, trackLabel: `Educators & Researchers`, title: `Localization of Sustainable Development Goals (SDGs): A Roadmap` },
+      { id: `w9`, track: `educators`, trackLabel: `Educators & Researchers`, title: `Sustainability Communication & Communication for Development (C4D)` },
+      { id: `w10`, track: `educators`, trackLabel: `Educators & Researchers`, title: `Field Survey Design, Psychometric Scales & Quantitative Modeling (SPSS)` },
+      { id: `w11`, track: `educators`, trackLabel: `Educators & Researchers`, title: `Rural Development & Community Extension Frameworks (incl. RGSA)` },
+      { id: `w12`, track: `educators`, trackLabel: `Educators & Researchers`, title: `Curating Academic Webinars & Cross-Sectoral Outreach Programs` },
+      { id: `w13`, track: `parents`, trackLabel: `Parents & Communities`, title: `Understanding Adolescent Immersion in Intelligent Digital Media` },
+      { id: `w14`, track: `parents`, trackLabel: `Parents & Communities`, title: `Navigating Digital Dependency & Screen Ecosystems at Home` },
+      { id: `w15`, track: `parents`, trackLabel: `Parents & Communities`, title: `Community & Family Systems Interventions for Youth Well-Being` },
+      { id: `w16`, track: `parents`, trackLabel: `Parents & Communities`, title: `Preventive Communication Strategies for Online Safety` },
+      { id: `w17`, track: `parents`, trackLabel: `Parents & Communities`, title: `Holistic Health, Nutrition & Behavioral Wellness Perspectives` },
+      { id: `w18`, track: `parents`, trackLabel: `Parents & Communities`, title: `Supporting Adolescent Self-Esteem & Peer Dynamics` }
+    ];
+
+    const PIPELINE_STAGES = [
+      {
+        title: `Stage 01 · Psychometric Scale Adaptation & Likert Standardization`,
+        detail: `Operationalizes constructs across algorithmic curation, generative AI agent use, cognitive/emotional identity dimensions, self-esteem, and peer dynamics using standardized Likert instrumentation.`
+      },
+      {
+        title: `Stage 02 · Pilot Testing & Composite Index Construction`,
+        detail: `Tests item clarity and internal consistency via item-total correlation and Cronbach’s alpha reliability thresholds before constructing composite indices and normalizing the research database.`
+      },
+      {
+        title: `Stage 03 · Ethical Fieldwork & Stratified School Sampling in Kashmir`,
+        detail: `Executes stratified school-based sampling in complex socio-political geographies under strict institutional anonymization, youth consent, and parental assent protocols.`
+      },
+      {
+        title: `Stage 04 · IBM SPSS Statistics (v26) Modeling`,
+        detail: `Runs descriptive and inferential diagnostics including parametric and non-parametric hypothesis testing, independent t-tests, ANOVA, and bivariate/multivariate regression.`
+      },
+      {
+        title: `Stage 05 · Translation to Workshops, Policy & Curricula`,
+        detail: `Converts empirical findings into school R&D programmes, teacher faculty modules, cyber-safety preventive dialogues, and SDG localization frameworks.`
+      }
+    ];
+
+    let activeWorkshopTrack = `all`;
+    let selectedWorkshopIds = new Set();
+    let activeEngagementForum = `all`;
+    let engagementSearchTerm = ``;
+
+    function copyContact(btn, text) {
+      const feedback = document.getElementById(`copy-feedback`);
+      const resetAll = document.querySelectorAll(`.copy-btn`);
+      resetAll.forEach((b) => {
+        b.dataset.copied = `false`;
+        b.textContent = `Copy`;
+      });
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          btn.dataset.copied = `true`;
+          btn.textContent = `Copied`;
+          if (feedback) feedback.textContent = `Copied to clipboard: ` + text;
+        }).catch(() => {
+          btn.dataset.copied = `true`;
+          btn.textContent = `Ready`;
+          if (feedback) feedback.textContent = `Selected contact: ` + text;
+        });
+      } else {
+        btn.dataset.copied = `true`;
+        btn.textContent = `Ready`;
+        if (feedback) feedback.textContent = `Contact channel: ` + text;
+      }
+    }
+
+    function setPillarLens(lens, btn) {
+      const group = btn.closest(`.filter-buttons`);
+      if (group) {
+        group.querySelectorAll(`.filter-btn`).forEach((b) => b.setAttribute(`aria-pressed`, `false`));
+      }
+      btn.setAttribute(`aria-pressed`, `true`);
+
+      const cards = document.querySelectorAll(`#pillars .pillar-card`);
+      cards.forEach((card) => {
+        const lenses = (card.getAttribute(`data-lenses`) || ``).split(` `);
+        if (lens === `all`) {
+          card.classList.remove(`is-highlighted`, `is-dimmed`);
+        } else if (lenses.includes(lens)) {
+          card.classList.add(`is-highlighted`);
+          card.classList.remove(`is-dimmed`);
+        } else {
+          card.classList.remove(`is-highlighted`);
+          card.classList.add(`is-dimmed`);
+        }
+      });
+
+      const note = document.getElementById(`pillar-lens-note`);
+      const labels = {
+        all: `Showing complete four-pillar capability matrix`,
+        school: `Highlighting school administration, R&D, and faculty/student training`,
+        research: `Highlighting psychometric R&D, SPSS (v26), and digital research stack`,
+        facilitation: `Highlighting stage hosting, oratory coaching, theatre, and virtual moderation`
+      };
+      if (note) note.textContent = labels[lens] || labels.all;
+    }
+
+    function filterExperience(domain, btn) {
+      const group = btn.closest(`.filter-buttons`);
+      if (group) {
+        group.querySelectorAll(`.filter-btn`).forEach((b) => b.setAttribute(`aria-pressed`, `false`));
+      }
+      btn.setAttribute(`aria-pressed`, `true`);
+
+      const cards = document.querySelectorAll(`#experience-list .exp-card`);
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const domains = (card.getAttribute(`data-domains`) || ``).split(` `);
+        const show = domain === `all` || domains.includes(domain);
+        card.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+
+      const countLabel = document.getElementById(`exp-count-label`);
+      if (countLabel) {
+        countLabel.textContent = `Showing ` + visibleCount + ` of ` + cards.length + ` appointments`;
+      }
+    }
+
+    function renderWorkshops() {
+      const grid = document.getElementById(`workshop-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = ``;
+      let visibleCount = 0;
+
+      WORKSHOPS.forEach((ws) => {
+        const matches = activeWorkshopTrack === `all` || ws.track === activeWorkshopTrack;
+        if (matches) visibleCount += 1;
+
+        const isSelected = selectedWorkshopIds.has(ws.id);
+        const card = document.createElement(`article`);
+        card.className = `workshop-card` + (isSelected ? ` is-selected` : ``);
+        card.hidden = !matches;
+
+        const tagClass = ws.track === `students` ? `tag-amber` : (ws.track === `educators` ? `tag-slate` : `tag-positive`);
+
+        card.innerHTML = `
+          <div>
+            <span class="${tagClass}">${ws.trackLabel}</span>
+            <h3 class="workshop-title">${ws.title}</h3>
+          </div>
+          <button type="button" class="workshop-select-btn" onclick="toggleWorkshopSelection('${ws.id}')">
+            ${isSelected ? `Added to Brief ✓` : `Add to Brief`}
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+
+      const countLabel = document.getElementById(`workshop-count-label`);
+      if (countLabel) {
+        countLabel.textContent = `Showing ` + visibleCount + ` modules`;
+      }
+    }
+
+    function filterWorkshops(track, btn) {
+      const group = btn.closest(`.filter-buttons`);
+      if (group) {
+        group.querySelectorAll(`.filter-btn`).forEach((b) => b.setAttribute(`aria-pressed`, `false`));
+      }
+      btn.setAttribute(`aria-pressed`, `true`);
+      activeWorkshopTrack = track;
+      renderWorkshops();
+    }
+
+    function toggleWorkshopSelection(id) {
+      if (selectedWorkshopIds.has(id)) {
+        selectedWorkshopIds.delete(id);
+      } else {
+        selectedWorkshopIds.add(id);
+      }
+      renderWorkshops();
+      updateBriefPreview();
+    }
+
+    function clearWorkshopSelection() {
+      selectedWorkshopIds.clear();
+      renderWorkshops();
+      updateBriefPreview();
+      const status = document.getElementById(`brief-status`);
+      if (status) status.textContent = `Selection cleared.`;
+    }
+
+    function updateBriefPreview() {
+      const countEl = document.getElementById(`selected-module-count`);
+      const listEl = document.getElementById(`selected-module-list`);
+      if (!countEl || !listEl) return;
+
+      countEl.textContent = String(selectedWorkshopIds.size);
+      listEl.innerHTML = ``;
+
+      if (selectedWorkshopIds.size === 0) {
+        const emptyLi = document.createElement(`li`);
+        emptyLi.style.color = `var(--on-surface-variant)`;
+        emptyLi.style.listStyle = `none`;
+        emptyLi.style.marginLeft = `-1.1rem`;
+        emptyLi.textContent = `Select any workshop card on the left to add modules to your brief.`;
+        listEl.appendChild(emptyLi);
+        return;
+      }
+
+      WORKSHOPS.forEach((ws) => {
+        if (selectedWorkshopIds.has(ws.id)) {
+          const li = document.createElement(`li`);
+          li.textContent = ws.title + ` (` + ws.trackLabel + `)`;
+          listEl.appendChild(li);
+        }
+      });
+    }
+
+    function copyWorkshopBrief() {
+      const formatEl = document.getElementById(`delivery-format`);
+      const langEl = document.getElementById(`session-language`);
+      const statusEl = document.getElementById(`brief-status`);
+      if (!formatEl || !langEl || !statusEl) return;
+
+      if (selectedWorkshopIds.size === 0) {
+        statusEl.style.color = `var(--error)`;
+        statusEl.textContent = `Please select at least one workshop module before copying.`;
+        return;
+      }
+
+      const selectedTitles = WORKSHOPS
+        .filter((ws) => selectedWorkshopIds.has(ws.id))
+        .map((ws, idx) => (idx + 1) + `. ` + ws.title + ` [` + ws.trackLabel + `]`)
+        .join(`\n`);
+
+      const briefText = `Workshop Programme Inquiry — Sara Aijaz Mir\n` +
+        `Format: ` + formatEl.value + `\n` +
+        `Language: ` + langEl.value + `\n` +
+        `Requested Modules:\n` + selectedTitles + `\n` +
+        `Contact: mirsarah16@gmail.com | +91 9796559374`;
+
+      statusEl.style.color = `var(--positive)`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(briefText).then(() => {
+          statusEl.textContent = `Programme brief copied (` + selectedWorkshopIds.size + ` modules).`;
+        }).catch(() => {
+          statusEl.textContent = `Brief prepared (` + selectedWorkshopIds.size + ` modules).`;
+        });
+      } else {
+        statusEl.textContent = `Brief prepared (` + selectedWorkshopIds.size + ` modules).`;
+      }
+    }
+
+    function selectPipelineStage(index, btn) {
+      const group = btn.closest(`.pipeline-steps`);
+      if (group) {
+        group.querySelectorAll(`.pipeline-step-btn`).forEach((b) => b.setAttribute(`aria-pressed`, `false`));
+      }
+      btn.setAttribute(`aria-pressed`, `true`);
+
+      // Update SVG node highlights
+      for (let i = 0; i < 5; i++) {
+        const g = document.getElementById(`svg-stage-` + (i + 1));
+        if (!g) continue;
+        const circle = g.querySelector(`circle`);
+        const numText = g.querySelector(`text`);
+        if (circle && numText) {
+          if (i === index) {
+            circle.setAttribute(`fill`, `var(--data-1)`);
+            circle.removeAttribute(`stroke`);
+            numText.setAttribute(`fill`, `var(--on-primary)`);
+          } else {
+            circle.setAttribute(`fill`, `var(--surface-container-high)`);
+            circle.setAttribute(`stroke`, `var(--data-1)`);
+            circle.setAttribute(`stroke-width`, `2`);
+            numText.setAttribute(`fill`, `var(--on-surface)`);
+          }
+        }
+      }
+
+      const box = document.getElementById(`pipeline-detail-box`);
+      const stage = PIPELINE_STAGES[index];
+      if (box && stage) {
+        box.innerHTML = `<strong style="display: block; color: var(--on-surface); margin-bottom: var(--space-xs);">${stage.title}</strong>` +
+          `<p style="font-size: 0.9375rem; color: var(--on-surface-variant);">${stage.detail}</p>`;
+      }
+    }
+
+    function applyEngagementFilters() {
+      const tbody = document.getElementById(`engagements-tbody`);
+      const emptyMsg = document.getElementById(`table-empty-msg`);
+      if (!tbody) return;
+
+      const rows = tbody.querySelectorAll(`tr`);
+      const query = engagementSearchTerm.trim().toLowerCase();
+      let visibleCount = 0;
+
+      rows.forEach((row) => {
+        const forum = row.getAttribute(`data-forum`) || ``;
+        const text = (row.textContent || ``).toLowerCase();
+        const forumMatch = activeEngagementForum === `all` || forum === activeEngagementForum;
+        const searchMatch = query === `` || text.includes(query);
+        const show = forumMatch && searchMatch;
+        row.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+
+      if (emptyMsg) {
+        emptyMsg.style.display = visibleCount === 0 ? `block` : `none`;
+      }
+    }
+
+    function filterEngagements(forum, btn) {
+      const group = btn.closest(`.filter-buttons`);
+      if (group) {
+        group.querySelectorAll(`.filter-btn`).forEach((b) => b.setAttribute(`aria-pressed`, `false`));
+      }
+      btn.setAttribute(`aria-pressed`, `true`);
+      activeEngagementForum = forum;
+      applyEngagementFilters();
+    }
+
+    function searchEngagements(val) {
+      engagementSearchTerm = val || ``;
+      applyEngagementFilters();
+    }
+
+    function initScrollReveals() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach((el) => el.classList.add(`is-visible`));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach((el, idx) => {
+        el.style.transitionDelay = ((idx % 4) * 45) + `ms`;
+        observer.observe(el);
+      });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, () => {
+      renderWorkshops();
+      updateBriefPreview();
+      const firstStageBtn = document.querySelector(`.pipeline-step-btn`);
+      if (firstStageBtn) selectPipelineStage(0, firstStageBtn);
+      initScrollReveals();
+    });
+  </script>
+</body>
+</html>
